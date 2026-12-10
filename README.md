@@ -1,6 +1,7 @@
 # Tritam Exambro
-Adalah sebuah aplikasi ujian dari sekolah SMP 3 Tambun Utara yang di buat agar siswa tidak bisa melakukan hal curang seperti membuka aplikasi **AI** dan sebagainya
-<img width="540" height="1100" alt="Code_Generated_Image" src="https://github.com/user-attachments/assets/b5e90f10-b26e-478e-84b7-9a518af11385" />
+Adalah sebuah aplikasi ujian dari sekolah SMP 3 Tambun Utara yang dibuat agar siswa tidak bisa melakukan hal curang seperti membuka aplikasi **AI** dan sebagainya.
+
+<img width="260" alt="Preview Halaman Awal Tritam Exambro" src="preview-1-halaman-awal.png" />
 
 ## Fitur Utama & Keamanan
 
@@ -11,7 +12,8 @@ Adalah sebuah aplikasi ujian dari sekolah SMP 3 Tambun Utara yang di buat agar s
 4. **Anti-Tombol Back**: Menonaktifkan tombol kembali (*Back*) selama ujian berlangsung.
 
 ### Sistem Keamanan Berlapis
-<img width="540" height="1100" alt="Code_Generated_Image (1)" src="https://github.com/user-attachments/assets/2cc3e63e-c616-48fe-aad9-6f7c3388fd3b" />
+
+<img width="260" alt="Preview Layar Terkunci Tritam Exambro" src="preview-3-layar-terkunci.png" />
 
 1. **Wajib Pin Aplikasi (Anti-No Thanks)**: Siswa wajib menyetujui mode *Sematkan Aplikasi (Screen Pinning)*. Jika ditolak atau dilepas, soal ujian otomatis tertutup layar kunci.
 2. **Anti-Screenshot & Rekam Layar (`FLAG_SECURE`)**: Mencegah pengambilan screenshot, screen recording, dan menyembunyikan tampilan soal di *Recent Apps*.
