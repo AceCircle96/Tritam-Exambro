@@ -1,5 +1,5 @@
 # Tritam Exambro
-Adalah sebuah aplikasi ujian dari sekolah SMP 3 Tambun Utara yang dibuat agar siswa tidak bisa melakukan hal curang seperti membuka aplikasi **AI** dan sebagainya.
+Adalah sebuah aplikasi ujian dari SMP 3 Tambun Utara yang dibuat agar siswa tidak bisa melakukan hal curang seperti membuka aplikasi **AI** dan sebagainya.
 
 <img width="260" alt="Preview Halaman Awal Tritam Exambro" src="preview-1-halaman-awal.png" />
 
