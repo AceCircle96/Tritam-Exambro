@@ -290,13 +290,15 @@
           });
           if (!res.ok) return;
           const data = await res.json();
-          if (data && typeof data.versionName === "string" && data.versionName.trim()) {
-            const ver = data.versionName.trim().replace(/^v/i, "");
+          const rawVer = (data && (data.version || data.versionName)) || "";
+          if (typeof rawVer === "string" && rawVer.trim()) {
+            const ver = rawVer.trim().replace(/^v/i, "");
             versionBadge.textContent = "Versi v" + ver;
             downloadBtnLabel.textContent = "DOWNLOAD APK v" + ver;
           }
-          if (data && typeof data.downloadUrl === "string" && data.downloadUrl.startsWith("https://")) {
-            downloadBtn.href = data.downloadUrl;
+          const rawUrl = (data && (data.url || data.downloadUrl)) || "";
+          if (typeof rawUrl === "string" && rawUrl.startsWith("https://")) {
+            downloadBtn.href = rawUrl;
             versionNote.textContent = "Mengunduh langsung file TritamExambro.apk resmi dari GitHub Releases.";
           }
         } catch (_err) {
