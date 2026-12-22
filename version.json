@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
-  "url": "https://github.com/AceCircle96/Tritam-Exambro/releases/download/1.1.2/TritamExambro.apk",
-  "notes": "Update v1.1.2: Download update langsung pakai DownloadManager Android."
+  "version": "1.1.3",
+  "url": "https://github.com/AceCircle96/Tritam-Exambro/releases/download/1.1.3/TritamExambro.apk",
+  "notes": "Update v1.1.3: QR Code terenkripsi sekarang bisa langsung disimpan ke Galeri."
 }
