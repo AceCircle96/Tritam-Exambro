@@ -85,19 +85,19 @@
 
       <!-- Download CTA -->
       <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a id="downloadBtn" href="https://exambro.acecircle96.my.id/TritamExambro.apk" download="TritamExambro.apk" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-violet-700 hover:bg-violet-800 active:scale-[0.99] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all">
+        <a id="downloadBtn" href="https://github.com/AceCircle96/Tritam-Exambro/releases/latest/download/TritamExambro.apk" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-violet-700 hover:bg-violet-800 active:scale-[0.99] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition-all">
           <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
           <span id="downloadBtnLabel">DOWNLOAD APK TERBARU</span>
         </a>
         <a href="#cara-install" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-violet-50 hover:bg-violet-100 text-violet-800 font-semibold text-sm px-5 py-3.5 rounded-xl border border-violet-200 transition-colors">
-          Cara Install
+          Cara Download &amp; Install
         </a>
       </div>
 
       <p id="versionNote" class="text-[11px] text-gray-500 mt-3">
-        Mengunduh langsung file resmi <span class="font-medium text-gray-700">TritamExambro.apk</span>.
+        Mengunduh dari GitHub Releases resmi (<span class="font-medium text-gray-700">TritamExambro.apk</span>). Jika macet di Brave, tahan tombol lalu pilih <strong>Buka di tab baru</strong>.
       </p>
     </section>
 
@@ -138,24 +138,30 @@
       </div>
     </section>
 
-    <!-- 3 Easy Install Steps -->
+    <!-- 4 Easy Download & Install Steps -->
     <section id="cara-install" class="bg-white border border-violet-100 rounded-2xl p-5 shadow-sm scroll-mt-20">
-      <h3 class="text-base font-extrabold text-gray-900 mb-3.5">3 Langkah Mudah Cara Install</h3>
+      <h3 class="text-base font-extrabold text-gray-900 mb-3.5">Cara Download &amp; Install</h3>
       <ol class="space-y-3">
         <li class="flex items-start gap-3">
           <span class="w-7 h-7 rounded-full bg-violet-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
           <div class="text-sm text-gray-700 leading-relaxed">
-            <span class="font-bold text-gray-900">Download file APK.</span> Klik tombol ungu <strong>Download APK Terbaru</strong> di atas. Jika browser menampilkan pesan <em>&ldquo;File mungkin berbahaya&rdquo;</em>, pilih <strong>Tetap download</strong>.
+            <span class="font-bold text-gray-900">Download file APK.</span> Klik tombol ungu <strong>Download APK Terbaru</strong> di atas. Jika download macet atau tidak selesai (misalnya di browser <strong>Brave</strong>), tekan dan tahan tombol download lalu pilih <strong>Buka di tab baru</strong> (<em>Open in new tab</em>). Jika muncul pesan <em>&ldquo;File mungkin berbahaya&rdquo;</em>, pilih <strong>Tetap download</strong>.
           </div>
         </li>
         <li class="flex items-start gap-3">
           <span class="w-7 h-7 rounded-full bg-violet-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
           <div class="text-sm text-gray-700 leading-relaxed">
-            <span class="font-bold text-gray-900">Izinkan instalasi.</span> Buka file <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded font-mono text-gray-800">TritamExambro.apk</code> dari notifikasi atau folder Download. Jika diminta izin sumber tidak dikenal, aktifkan <strong>Izinkan dari sumber ini</strong> (cukup sekali).
+            <span class="font-bold text-gray-900">Tunggu sampai selesai &amp; buka file.</span> Pastikan file <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded font-mono text-gray-800">TritamExambro.apk</code> sudah selesai terunduh di notifikasi browser atau folder <strong>Download</strong> HP kamu, lalu ketuk file tersebut.
           </div>
         </li>
         <li class="flex items-start gap-3">
           <span class="w-7 h-7 rounded-full bg-violet-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div class="text-sm text-gray-700 leading-relaxed">
+            <span class="font-bold text-gray-900">Izinkan instalasi.</span> Jika diminta izin sumber tidak dikenal, aktifkan <strong>Izinkan dari sumber ini</strong> (cukup sekali).
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-7 h-7 rounded-full bg-violet-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
           <div class="text-sm text-gray-700 leading-relaxed">
             <span class="font-bold text-gray-900">Selesaikan pemasangan.</span> Jika muncul pop-up <strong>Play Protect</strong>, pilih <strong>Detail lainnya &rarr; Tetap install</strong> (atau <strong>Pindai aplikasi &rarr; Install</strong>). Aplikasi siap digunakan!
           </div>
@@ -299,7 +305,7 @@
           const rawUrl = (data && (data.url || data.downloadUrl)) || "";
           if (typeof rawUrl === "string" && rawUrl.startsWith("https://")) {
             downloadBtn.href = rawUrl;
-            versionNote.textContent = "Mengunduh langsung file resmi TritamExambro.apk (tanpa redirect).";
+            versionNote.innerHTML = "Mengunduh dari GitHub Releases resmi (<span class=\"font-medium text-gray-700\">TritamExambro.apk</span>). Jika macet di Brave, tahan tombol lalu pilih <strong>Buka di tab baru</strong>.";
           }
         } catch (_err) {
           // Keep default GitHub Releases latest link gracefully
