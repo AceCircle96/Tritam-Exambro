@@ -99,6 +99,12 @@
       <p id="versionNote" class="text-[11px] text-gray-500 mt-3">
         Mengunduh dari GitHub Releases resmi (<span class="font-medium text-gray-700">TritamExambro.apk</span>). Jika macet di Brave, tahan tombol lalu pilih <strong>Buka di tab baru</strong>.
       </p>
+
+      <!-- Dynamic Changelog Notes from version.json -->
+      <div id="versionNotesBox" class="hidden mt-4 max-w-lg mx-auto text-left bg-violet-50/70 border border-violet-100 rounded-xl px-4 py-3">
+        <p id="versionNotesTitle" class="text-[11px] font-bold text-violet-900 uppercase tracking-wide mb-1">Yang baru di versi terbaru</p>
+        <p id="versionNotesText" class="text-xs text-gray-700 leading-relaxed"></p>
+      </div>
     </section>
 
     <!-- Trust / Why Warning Appears -->
@@ -239,6 +245,23 @@
       </div>
     </section>
 
+    <!-- Bantuan / Lapor Kendala -->
+    <section class="bg-white border border-violet-100 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-bold text-violet-700 uppercase tracking-wide">Bantuan &amp; Kendala</p>
+        <h3 class="text-base font-extrabold text-gray-900">Ada masalah saat install atau ujian?</h3>
+        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          Hubungi <strong>pengawas ruangan</strong> atau <strong>panitia ujian SMPN 3 Tambun Utara</strong> jika terkendala saat jam ujian. Untuk laporan bug teknis, bisa tulis lewat GitHub Issues.
+        </p>
+      </div>
+      <a href="https://github.com/AceCircle96/Tritam-Exambro/issues" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 bg-violet-50 hover:bg-violet-100 text-violet-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-violet-200 transition-colors whitespace-nowrap">
+        <span>Lapor Bug</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </section>
+
     <!-- Teacher Panel -->
     <section class="bg-violet-900 text-white rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
@@ -291,6 +314,9 @@
       const downloadBtn = document.getElementById("downloadBtn");
       const downloadBtnLabel = document.getElementById("downloadBtnLabel");
       const versionNote = document.getElementById("versionNote");
+      const versionNotesBox = document.getElementById("versionNotesBox");
+      const versionNotesTitle = document.getElementById("versionNotesTitle");
+      const versionNotesText = document.getElementById("versionNotesText");
 
       // Fetch latest version metadata from GitHub (safe public CORS endpoint)
       async function loadLatestVersion() {
@@ -310,6 +336,15 @@
           if (typeof rawUrl === "string" && rawUrl.startsWith("https://")) {
             downloadBtn.href = rawUrl;
             versionNote.innerHTML = "Mengunduh dari GitHub Releases resmi (<span class=\"font-medium text-gray-700\">TritamExambro.apk</span>). Jika macet di Brave, tahan tombol lalu pilih <strong>Buka di tab baru</strong>.";
+          }
+          const rawNotes = (data && data.notes) || "";
+          if (typeof rawNotes === "string" && rawNotes.trim() && versionNotesBox) {
+            const verLabel = (typeof rawVer === "string" && rawVer.trim())
+              ? "v" + rawVer.trim().replace(/^v/i, "")
+              : "versi terbaru";
+            versionNotesTitle.textContent = "Yang baru di " + verLabel;
+            versionNotesText.textContent = rawNotes.trim();
+            versionNotesBox.classList.remove("hidden");
           }
         } catch (_err) {
           // Keep default GitHub Releases latest link gracefully
