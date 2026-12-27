@@ -196,6 +196,42 @@
       </div>
     </section>
 
+    <!-- Panduan Singkat Pengawas -->
+    <section class="no-print bg-white rounded-2xl shadow-sm border border-violet-100 overflow-hidden mt-4">
+      <button
+        id="proctorToggle"
+        type="button"
+        class="w-full px-5 py-3.5 flex items-center justify-between text-left text-sm font-bold text-violet-900 hover:bg-violet-50/70 transition-colors"
+      >
+        <span>Panduan Singkat Pengawas</span>
+        <span id="proctorArrow" class="text-violet-700 transition-transform duration-200">▾</span>
+      </button>
+      <div id="proctorContent" class="hidden px-5 pb-4 pt-2 text-sm text-gray-600 space-y-3 border-t border-gray-100">
+        <div>
+          <p class="font-bold text-gray-900">1. Cek keaslian APK siswa (Anti-Tamper)</p>
+          <p class="mt-0.5 leading-relaxed">
+            Buka <strong>Menu Pengawas &rarr; Lihat Fingerprint APK (Anti-Tamper)</strong> di aplikasi siswa. Pastikan tertulis <strong>Status: AKTIF</strong> dan kode SHA-256 cocok dengan sertifikat resmi:
+          </p>
+          <div class="mt-1.5 flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-2">
+            <code id="officialSha" class="text-[11px] font-mono text-gray-800 break-all select-all flex-1">1401659F8B150FF0B33758BA5812D63C69257F93F3E4BE1BEDDE1BC9FDFE735C</code>
+            <button id="copyShaBtn" type="button" class="shrink-0 text-[11px] font-bold text-violet-800 bg-violet-100 hover:bg-violet-200 px-2.5 py-1 rounded-md transition-colors">Salin</button>
+          </div>
+        </div>
+        <div>
+          <p class="font-bold text-gray-900">2. Jika layar siswa terkunci / alarm bunyi</p>
+          <p class="mt-0.5 leading-relaxed">
+            Cek apakah siswa melepas sematan layar (<em>Screen Pinning</em>), pindah aplikasi, membuka <em>split-screen</em>/<em>floating window</em>, atau menyalakan Bluetooth/VPN/USB Debugging. Buka kunci menggunakan <strong>PIN Pengawas</strong> (tidak dicantumkan di web publik demi keamanan).
+          </p>
+        </div>
+        <div>
+          <p class="font-bold text-gray-900">3. Keamanan QR Code</p>
+          <p class="mt-0.5 leading-relaxed">
+            QR yang dibuat di halaman ini terenkripsi dan <strong>hanya bisa dipindai lewat Tritam Exambro</strong> (tidak akan membuka link jika discan memakai kamera biasa/Google Lens).
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -497,6 +533,31 @@
       helpContent.classList.toggle('hidden');
       helpArrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
     });
+
+    const proctorToggle = document.getElementById('proctorToggle');
+    const proctorContent = document.getElementById('proctorContent');
+    const proctorArrow = document.getElementById('proctorArrow');
+    const copyShaBtn = document.getElementById('copyShaBtn');
+    const officialSha = document.getElementById('officialSha');
+
+    if (proctorToggle && proctorContent && proctorArrow) {
+      proctorToggle.addEventListener('click', () => {
+        const isHidden = proctorContent.classList.contains('hidden');
+        proctorContent.classList.toggle('hidden');
+        proctorArrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
+
+    if (copyShaBtn && officialSha) {
+      copyShaBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(officialSha.textContent.trim());
+          showToast('SHA-256 resmi berhasil disalin!');
+        } catch (_err) {
+          showToast('Gagal menyalin otomatis, tahan teks untuk salin.');
+        }
+      });
+    }
   </script>
 </body>
 </html>
