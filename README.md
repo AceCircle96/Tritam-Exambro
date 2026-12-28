@@ -6,7 +6,7 @@ Adalah sebuah aplikasi ujian dari sekolah **SMPN 3 Tambun Utara** yang dibuat ag
 
 ## Download & Tautan Resmi
 
-- **Versi Terbaru:** `v1.1.6` (~1.76 MB)
+- **Versi Terbaru:** <img src="https://img.shields.io/github/v/release/AceCircle96/Tritam-Exambro?label=Release&color=5b21b6" alt="Versi Terbaru" /> (~1.76 MB)
 - **Halaman Download Resmi:** [exambro.acecircle96.my.id](https://exambro.acecircle96.my.id)
 - **Download APK Langsung (GitHub Releases):** [TritamExambro.apk](https://github.com/AceCircle96/Tritam-Exambro/releases/latest/download/TritamExambro.apk)
 - **Generator QR Code Pengawas:** [exambro.acecircle96.my.id/qr](https://exambro.acecircle96.my.id/qr/)
